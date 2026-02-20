@@ -1,0 +1,172 @@
+diff --git a/node_modules/@expo/metro-config/build/ExpoMetroConfig.js b/node_modules/@expo/metro-config/build/ExpoMetroConfig.js
+index 9ffb8ef..c433650 100644
+--- a/node_modules/@expo/metro-config/build/ExpoMetroConfig.js
++++ b/node_modules/@expo/metro-config/build/ExpoMetroConfig.js
+@@ -59,7 +59,7 @@ let hasWarnedAboutExotic = false;
+ // Patch Metro's graph to support always parsing certain modules. This enables
+ // things like Tailwind CSS which update based on their own heuristics.
+ function patchMetroGraphToSupportUncachedModules() {
+-    const { Graph } = require('metro/src/DeltaBundler/Graph');
++    const { Graph } = require('metro/private/DeltaBundler/Graph');
+     const original_traverseDependencies = Graph.prototype.traverseDependencies;
+     if (!original_traverseDependencies.__patched) {
+         original_traverseDependencies.__patched = true;
+diff --git a/node_modules/@expo/metro-config/build/file-store.js b/node_modules/@expo/metro-config/build/file-store.js
+index 6beb698..6547c47 100644
+--- a/node_modules/@expo/metro-config/build/file-store.js
++++ b/node_modules/@expo/metro-config/build/file-store.js
+@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.FileStore = void 0;
+-const FileStore_1 = __importDefault(require("metro-cache/src/stores/FileStore"));
++const FileStore_1 = __importDefault(require("metro-cache/private/stores/FileStore"));
+ const debug = require('debug')('expo:metro:cache');
+ class FileStore extends FileStore_1.default {
+     async set(key, value) {
+diff --git a/node_modules/@expo/metro-config/build/serializer/environmentVariableSerializerPlugin.js b/node_modules/@expo/metro-config/build/serializer/environmentVariableSerializerPlugin.js
+index cf18d0a..c7b4b3d 100644
+--- a/node_modules/@expo/metro-config/build/serializer/environmentVariableSerializerPlugin.js
++++ b/node_modules/@expo/metro-config/build/serializer/environmentVariableSerializerPlugin.js
+@@ -4,8 +4,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.getEnvVarDevString = exports.environmentVariableSerializerPlugin = exports.serverPreludeSerializerPlugin = exports.getTransformEnvironment = void 0;
+-const CountingSet_1 = __importDefault(require("metro/src/lib/CountingSet"));
+-const countLines_1 = __importDefault(require("metro/src/lib/countLines"));
++const CountingSet_1 = __importDefault(require("metro/private/lib/CountingSet"));
++const countLines_1 = __importDefault(require("metro/private/lib/countLines"));
+ const debug = require('debug')('expo:metro-config:serializer:env-var');
+ function getTransformEnvironment(url) {
+     const match = url.match(/[&?]transform\.environment=([^&]+)/);
+diff --git a/node_modules/@expo/metro-config/build/serializer/fork/baseJSBundle.js b/node_modules/@expo/metro-config/build/serializer/fork/baseJSBundle.js
+index 994d643..0940bc5 100644
+--- a/node_modules/@expo/metro-config/build/serializer/fork/baseJSBundle.js
++++ b/node_modules/@expo/metro-config/build/serializer/fork/baseJSBundle.js
+@@ -15,9 +15,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.baseJSBundleWithDependencies = exports.baseJSBundle = exports.getBaseUrlOption = exports.getPlatformOption = void 0;
+ const jsc_safe_url_1 = require("jsc-safe-url");
+-const CountingSet_1 = __importDefault(require("metro/src/lib/CountingSet"));
+-const countLines_1 = __importDefault(require("metro/src/lib/countLines"));
+-const getAppendScripts_1 = __importDefault(require("metro/src/lib/getAppendScripts"));
++const CountingSet_1 = __importDefault(require("metro/private/lib/CountingSet"));
++const countLines_1 = __importDefault(require("metro/private/lib/countLines"));
++const getAppendScripts_1 = __importDefault(require("metro/private/lib/getAppendScripts"));
+ const processModules_1 = require("./processModules");
+ function getPlatformOption(graph, options) {
+     if (graph.transformOptions?.platform != null) {
+diff --git a/node_modules/@expo/metro-config/build/serializer/getCssDeps.js b/node_modules/@expo/metro-config/build/serializer/getCssDeps.js
+index 6a4087f..486e45e 100644
+--- a/node_modules/@expo/metro-config/build/serializer/getCssDeps.js
++++ b/node_modules/@expo/metro-config/build/serializer/getCssDeps.js
+@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.getFileName = exports.fileNameFromContents = exports.getCssSerialAssets = exports.filterJsModules = void 0;
+-const js_1 = require("metro/src/DeltaBundler/Serializers/helpers/js");
++const js_1 = require("metro/private/DeltaBundler/Serializers/helpers/js");
+ const path_1 = __importDefault(require("path"));
+ const css_1 = require("../transform-worker/css");
+ const hash_1 = require("../utils/hash");
+diff --git a/node_modules/@expo/metro-config/build/serializer/serializeChunks.js b/node_modules/@expo/metro-config/build/serializer/serializeChunks.js
+index b59b98b..57907a8 100644
+--- a/node_modules/@expo/metro-config/build/serializer/serializeChunks.js
++++ b/node_modules/@expo/metro-config/build/serializer/serializeChunks.js
+@@ -11,8 +11,8 @@ exports.getSortedModules = exports.Chunk = exports.graphToSerialAssetsAsync = vo
+  * LICENSE file in the root directory of this source tree.
+  */
+ const assert_1 = __importDefault(require("assert"));
+-const sourceMapString_1 = __importDefault(require("metro/src/DeltaBundler/Serializers/sourceMapString"));
+-const bundleToString_1 = __importDefault(require("metro/src/lib/bundleToString"));
++const sourceMapString_1 = __importDefault(require("metro/private/DeltaBundler/Serializers/sourceMapString"));
++const bundleToString_1 = __importDefault(require("metro/private/lib/bundleToString"));
+ const path_1 = __importDefault(require("path"));
+ const debugId_1 = require("./debugId");
+ const exportHermes_1 = require("./exportHermes");
+diff --git a/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js b/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js
+index 5fbe350..bb4bcac 100644
+--- a/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js
++++ b/node_modules/@expo/metro-config/build/serializer/withExpoSerializers.js
+@@ -11,8 +11,8 @@ exports.createSerializerFromSerialProcessors = exports.createDefaultExportCustom
+  * LICENSE file in the root directory of this source tree.
+  */
+ const jsc_safe_url_1 = require("jsc-safe-url");
+-const sourceMapString_1 = __importDefault(require("metro/src/DeltaBundler/Serializers/sourceMapString"));
+-const bundleToString_1 = __importDefault(require("metro/src/lib/bundleToString"));
++const sourceMapString_1 = __importDefault(require("metro/private/DeltaBundler/Serializers/sourceMapString"));
++const bundleToString_1 = __importDefault(require("metro/private/lib/bundleToString"));
+ const debugId_1 = require("./debugId");
+ const environmentVariableSerializerPlugin_1 = require("./environmentVariableSerializerPlugin");
+ const baseJSBundle_1 = require("./fork/baseJSBundle");
+diff --git a/node_modules/@expo/metro-config/build/transform-worker/asset-transformer.js b/node_modules/@expo/metro-config/build/transform-worker/asset-transformer.js
+index 9850be8..7e1fafa 100644
+--- a/node_modules/@expo/metro-config/build/transform-worker/asset-transformer.js
++++ b/node_modules/@expo/metro-config/build/transform-worker/asset-transformer.js
+@@ -14,7 +14,7 @@ exports.transform = void 0;
+  * Fork of the upstream transformer, but with modifications made for web production hashing.
+  * https://github.com/facebook/metro/blob/412771475c540b6f85d75d9dcd5a39a6e0753582/packages/metro-transform-worker/src/utils/assetTransformer.js#L1
+  */
+-const util_1 = require("metro/src/Bundler/util");
++const util_1 = require("metro/private/Bundler/util");
+ const node_path_1 = __importDefault(require("node:path"));
+ const getAssets_1 = require("./getAssets");
+ async function transform({ filename, options }, assetRegistryPath, assetDataPlugins) {
+diff --git a/node_modules/@expo/metro-config/build/transform-worker/getAssets.js b/node_modules/@expo/metro-config/build/transform-worker/getAssets.js
+index 9702524..af58447 100644
+--- a/node_modules/@expo/metro-config/build/transform-worker/getAssets.js
++++ b/node_modules/@expo/metro-config/build/transform-worker/getAssets.js
+@@ -4,8 +4,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ };
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.getUniversalAssetData = void 0;
+-const Assets_1 = require("metro/src/Assets");
+-const js_1 = require("metro/src/DeltaBundler/Serializers/helpers/js");
++const Assets_1 = require("metro/private/Assets");
++const js_1 = require("metro/private/DeltaBundler/Serializers/helpers/js");
+ const node_assert_1 = __importDefault(require("node:assert"));
+ const node_crypto_1 = __importDefault(require("node:crypto"));
+ const node_path_1 = __importDefault(require("node:path"));
+diff --git a/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js b/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js
+index a8b84bd..e75a493 100644
+--- a/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js
++++ b/node_modules/@expo/metro-config/build/transform-worker/metro-transform-worker.js
+@@ -41,10 +41,10 @@ const core_1 = require("@babel/core");
+ const generator_1 = __importDefault(require("@babel/generator"));
+ const babylon = __importStar(require("@babel/parser"));
+ const types = __importStar(require("@babel/types"));
+-const JsFileWrapping_1 = __importDefault(require("metro/src/ModuleGraph/worker/JsFileWrapping"));
+-const collectDependencies_1 = __importStar(require("metro/src/ModuleGraph/worker/collectDependencies"));
+-const generateImportNames_1 = __importDefault(require("metro/src/ModuleGraph/worker/generateImportNames"));
+-const countLines_1 = __importDefault(require("metro/src/lib/countLines"));
++const JsFileWrapping_1 = __importDefault(require("metro/private/ModuleGraph/worker/JsFileWrapping"));
++const collectDependencies_1 = __importStar(require("metro/private/ModuleGraph/worker/collectDependencies"));
++const generateImportNames_1 = __importDefault(require("metro/private/ModuleGraph/worker/generateImportNames"));
++const countLines_1 = __importDefault(require("metro/private/lib/countLines"));
+ const metro_cache_1 = require("metro-cache");
+ const metro_cache_key_1 = __importDefault(require("metro-cache-key"));
+ const metro_source_map_1 = require("metro-source-map");
+@@ -451,8 +451,8 @@ function getCacheKey(config) {
+         require.resolve(minifierPath),
+         require.resolve('metro-transform-worker/src/utils/getMinifier'),
+         require.resolve('./asset-transformer'),
+-        require.resolve('metro/src/ModuleGraph/worker/generateImportNames'),
+-        require.resolve('metro/src/ModuleGraph/worker/JsFileWrapping'),
++        require.resolve('metro/private/ModuleGraph/worker/generateImportNames'),
++        require.resolve('metro/private/ModuleGraph/worker/JsFileWrapping'),
+         ...metro_transform_plugins_1.default.getTransformPluginCacheKeyFiles(),
+     ]);
+     const babelTransformer = require(babelTransformerPath);
+diff --git a/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js b/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js
+index 75150fa..06837ae 100644
+--- a/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js
++++ b/node_modules/@expo/metro-config/build/transform-worker/transform-worker.js
+@@ -34,7 +34,7 @@ exports.transform = void 0;
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  */
+-const countLines_1 = __importDefault(require("metro/src/lib/countLines"));
++const countLines_1 = __importDefault(require("metro/private/lib/countLines"));
+ const css_1 = require("./css");
+ const css_modules_1 = require("./css-modules");
+ const worker = __importStar(require("./metro-transform-worker"));
