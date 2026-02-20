@@ -1,0 +1,13 @@
+diff --git a/node_modules/@expo/cli/build/src/start/server/metro/TerminalReporter.js b/node_modules/@expo/cli/build/src/start/server/metro/TerminalReporter.js
+index 6186acd..5bba4fc 100644
+--- a/node_modules/@expo/cli/build/src/start/server/metro/TerminalReporter.js
++++ b/node_modules/@expo/cli/build/src/start/server/metro/TerminalReporter.js
+@@ -23,7 +23,7 @@ function _chalk() {
+     return data;
+ }
+ function _terminalReporter() {
+-    const data = /*#__PURE__*/ _interopRequireDefault(require("metro/src/lib/TerminalReporter"));
++    const data = /*#__PURE__*/ _interopRequireDefault(require("metro/private/lib/TerminalReporter"));
+     _terminalReporter = function() {
+         return data;
+     };
